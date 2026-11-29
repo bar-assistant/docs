@@ -15,6 +15,8 @@ Visit [setup page](setup/index.md) to view installation steps.
 
 When you create a new bar, you can choose to start a bar with cocktails and ingredients already included. All that initial data is managed in a separate repository and pulled when building a Docker image. You can view and contribute to that data via the [Bar Assistant Public Data repository](https://github.com/bar-assistant/data). The standard recipe repository usually gets updates with new recipes. To pull new recipes, you can go to "Bars" -> "Edit bar" and click on "Synchronize data".
 
+Synchronization adds cocktails and ingredients that are missing from the bar. For resources that already match by normalized name, it fills only catalog-provided scalar fields that are currently null. Existing non-null values—including local edits—and relationships or collections are preserved. Catalog removals do not remove local bar resources.
+
 ## Joining a bar
 
 To join an existing bar, you need to ask the bar owner add you as a member, or he can share an invite code with you that you can use to join the bar yourself. You can find invite code and invite link in your list of bars, it can be toggled on and off by clicking the "Show invite code" button on the specific bar.

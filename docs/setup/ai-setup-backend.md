@@ -8,6 +8,7 @@ Enabling AI integration unlocks the following features:
 - Automatic ingredient details autocomplete based on the ingredient name. This feature is available when you enter at least the first 3 characters of the name.
 - Extracting a structured cocktail recipe from unstructured text input.
 - Identifying bottles on a photo of your bar shelf and marking the matched ingredients as in stock.
+- Suggesting taste descriptors for ingredients via LLM classification.
 - Generating cocktail images using an image-capable AI provider.
 
 AI features are enabled instance-wide and are available to all accounts on that instance. Provider credentials stay on the server and are never exposed to clients.
@@ -24,6 +25,7 @@ At minimum, configure a text generation provider on the Bar Assistant API:
 |----------|----------|-------------|
 | `GEN_AI_PROVIDER` | Yes | AI provider to use for text generation. See the [supported providers](#supported-providers) table. |
 | `GEN_AI_MODEL` | No | Specific model to use. When omitted, the provider's default model is used. Required for `openai-compatible` providers. |
+| `GEN_AI_TIMEOUT` | No | Request timeout in seconds applied to all AI operations. Defaults to `180`. |
 
 Depending on the provider, you also need to set its API key and, optionally, a custom API URL.
 
@@ -37,6 +39,16 @@ Cocktail image generation is optional and requires an image-capable provider:
 | `GEN_AI_IMAGE_MODEL` | No | Specific image model to use. When omitted, the provider's default image model is used. |
 
 Image generation is only available when both `GEN_AI_PROVIDER` and `GEN_AI_IMAGE_PROVIDER` are set.
+
+### Taste descriptor classification
+
+Classifying ingredient taste descriptors requires a classification-capable provider. Supported values: `openai`, `openai-compatible`, `gemini`, `typesafe`, `openrouter`.
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `GEN_AI_CLASSIFICATION_PROVIDER` | No | Classification-capable provider. When omitted, `GEN_AI_PROVIDER` is used if it supports classification; otherwise the feature is disabled. Classification always uses the provider's default classification model. |
+
+The `/server/version` endpoint exposes which AI feature groups are enabled: `is_ai_enabled` (text), `is_ai_image_enabled`, and `is_ai_classification_enabled`. Salt Rim reads these flags and hides the corresponding AI buttons — when no classification-capable provider is configured, the "generate taste descriptors" button is not shown in the ingredient form.
 
 ## Supported providers
 
